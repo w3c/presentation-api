@@ -2127,8 +2127,9 @@
             {{InvalidStateError}} exception.
             </li>
             <li>If the <a>closing procedure</a> of
-            <var>presentationConnection</var> has started, then abort these
-            steps.
+            <var>presentationConnection</var> has started since it last entered
+            the <a data-link-for="PresentationConnectionState">connecting</a>
+            state, then abort these steps.
             </li>
             <li>Let <a>presentation message type</a> <var>messageType</var> be
             <code>binary</code> if <var>messageOrData</var> is of type
@@ -2404,7 +2405,9 @@
             <li>If there is a pending <a>close the presentation connection</a>
             task for <var>presentationConnection</var>, or a <a>close the
             presentation connection</a> task has already run for
-            <var>presentationConnection</var>, then abort the remaining steps.
+            <var>presentationConnection</var> since it last entered the
+            <a data-link-for="PresentationConnectionState">connecting</a>
+            state, then abort the remaining steps.
             </li>
             <li>
               <a>Queue a Presentation API task</a> to run the following steps:
